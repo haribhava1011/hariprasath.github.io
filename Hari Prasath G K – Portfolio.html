@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hari Prasath G K – Mechatronics Engineering Student</title>
+<meta name="description" content="Portfolio of Hari Prasath G K, final-year B.E. Mechatronics Engineering student at Kongu Engineering College.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#070b14; --bg2:#0b1220; --card:#0f1829; --line:#1b2a44;
+  --text:#e6ecf7; --muted:#8fa0bd; --accent:#4c9aff; --accent2:#7db4ff;
+  --glow:rgba(76,154,255,.14);
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 85% -5%,var(--glow),transparent 60%),radial-gradient(700px 400px at -10% 40%,rgba(76,154,255,.07),transparent 60%);background-repeat:no-repeat}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+a{color:var(--accent2);text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 36px;letter-spacing:-.02em}
+h3{margin:0;font-size:1.1rem;letter-spacing:-.01em}
+p{margin:0}
+
+/* Nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(7,11,20,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;color:var(--text);letter-spacing:-.01em}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.links a{color:var(--muted);font-size:.9rem;transition:color .2s}
+.links a:hover,.links a.active{color:var(--text)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+
+/* Hero */
+.hero{min-height:calc(100vh - 64px);display:flex;align-items:center;padding:72px 0}
+.hero .tag{display:inline-block;font-family:var(--mono);font-size:.8rem;color:var(--accent2);border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 10px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .role{font-size:clamp(1.1rem,2.4vw,1.4rem);color:var(--muted);margin-bottom:22px}
+.hero .intro{max-width:620px;color:var(--muted);font-size:1.05rem;margin-bottom:34px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid var(--accent);transition:transform .2s,background .2s,box-shadow .2s}
+.btn.primary{background:var(--accent);color:#04101f}
+.btn.primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(76,154,255,.25)}
+.btn.ghost{color:var(--accent2);background:transparent}
+.btn.ghost:hover{background:var(--glow);transform:translateY(-2px)}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:44px;font-size:.88rem;color:var(--muted)}
+.meta b{color:var(--text);font-weight:500}
+
+/* About */
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start}
+.about p{color:var(--muted);font-size:1.03rem}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:14px}
+.facts div{display:flex;justify-content:space-between;gap:16px;font-size:.9rem;border-bottom:1px solid var(--line);padding-bottom:12px}
+.facts div:last-child{border:0;padding:0}
+.facts span{color:var(--muted)}
+.facts b{font-weight:500;text-align:right}
+
+/* Skills */
+.grid{display:grid;gap:20px}
+.skills{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(76,154,255,.45);transform:translateY(-3px)}
+.card h3{margin-bottom:14px;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.76rem;color:var(--accent2);background:rgba(76,154,255,.08);border:1px solid rgba(76,154,255,.2);padding:4px 10px;border-radius:6px}
+
+/* Projects */
+.projects{grid-template-columns:repeat(2,1fr)}
+.proj{display:flex;flex-direction:column;gap:14px}
+.proj .org{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.proj ul,.list{margin:0;padding-left:18px;color:var(--muted);font-size:.93rem}
+.proj li,.list li{margin-bottom:8px}
+.proj li::marker,.list li::marker{color:var(--accent)}
+.proj .chips{margin-top:auto;padding-top:6px}
+
+/* Timeline */
+.item{border-left:2px solid var(--line);padding:0 0 0 26px;position:relative}
+.item::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.item .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-bottom:14px}
+.item .sub{color:var(--accent2);font-size:.95rem}
+.item .when{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.edu{grid-template-columns:repeat(2,1fr)}
+.edu .card p{color:var(--muted);font-size:.92rem;margin-top:4px}
+
+/* Achievements */
+.ach{grid-template-columns:repeat(3,1fr)}
+.ach .label{font-family:var(--mono);font-size:.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.ach p{color:var(--muted);font-size:.92rem;margin-top:6px}
+
+/* Contact */
+.contact{background:var(--bg2);border-top:1px solid var(--line)}
+.contact-grid{grid-template-columns:repeat(3,1fr)}
+.contact-grid .card{display:block;color:var(--text)}
+.contact-grid .label{font-family:var(--mono);font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.contact-grid .val{word-break:break-word;font-weight:500}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .menu{display:block}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 24px 14px}
+  .links.open{display:flex}
+  .links a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .about,.skills,.projects,.edu,.ach,.contact-grid{grid-template-columns:1fr}
+  section{padding:64px 0}
+}
+@media (min-width:861px) and (max-width:1000px){.ach,.contact-grid{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn,.card{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="#home">Hari Prasath<span> G K</span></a>
+    <button class="menu" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#internship">Internship</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <span class="tag">B.E. Mechatronics · Class of 2027</span>
+    <h1>Hari Prasath <em>G K</em></h1>
+    <p class="role">Mechatronics Engineering Student</p>
+    <p class="intro">Final-year mechatronics student with hands-on experience in electromechanical prototyping, industrial automation, embedded control and CAD design. Looking for an entry-level Mechatronics, Industrial Automation or CAD Design Engineer role.</p>
+    <div class="btns">
+      <!-- Place your resume PDF next to this file and keep the filename below (or edit the href) -->
+      <a class="btn primary" href="23MTR027_HARI_PRASATH_G_K_RESUMEN.pdf" download>Download Resume</a>
+      <a class="btn ghost" href="#contact">Contact Me</a>
+    </div>
+    <div class="meta">
+      <span><b>Kongu Engineering College</b></span>
+      <span>Tamil Nadu, India</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow">01 / About</p>
+    <h2>About Me</h2>
+    <div class="about reveal">
+      <div>
+        <p>I am a final-year B.E. Mechatronics Engineering student graduating in 2027, with practical experience in electromechanical prototyping, industrial automation, embedded control systems and CAD design.</p>
+        <p style="margin-top:14px">My work covers 3D CAD modeling, microcontroller programming, sensor integration, actuator wiring and CNC manufacturing processes. I am seeking an entry-level Mechatronics, Industrial Automation or CAD Design Engineer role where I can apply hands-on hardware troubleshooting, shop-floor execution and lab testing skills to engineering projects.</p>
+      </div>
+      <div class="facts">
+        <div><span>Degree</span><b>B.E. Mechatronics Engineering</b></div>
+        <div><span>College</span><b>Kongu Engineering College</b></div>
+        <div><span>Graduation</span><b>2027 (Expected)</b></div>
+        <div><span>Seeking</span><b>Entry-level roles</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow">02 / Skills</p>
+    <h2>Technical Skills</h2>
+    <div class="grid skills">
+      <div class="card reveal">
+        <h3>CAD &amp; Mechanical Design</h3>
+        <div class="chips"><span class="chip">SolidWorks</span><span class="chip">AutoCAD</span><span class="chip">3D Part Modeling</span><span class="chip">2D Mechanical Drawings</span><span class="chip">GD&amp;T Fundamentals</span><span class="chip">Assembly Design</span></div>
+      </div>
+      <div class="card reveal">
+        <h3>Automation &amp; Electrical</h3>
+        <div class="chips"><span class="chip">PLC Concepts</span><span class="chip">Relay Logic</span><span class="chip">Actuators</span><span class="chip">Motor Drivers</span><span class="chip">Sensors &amp; Transducers</span><span class="chip">Wiring &amp; Schematics</span></div>
+      </div>
+      <div class="card reveal">
+        <h3>Embedded Systems &amp; Software</h3>
+        <div class="chips"><span class="chip">Embedded C/C++</span><span class="chip">Arduino Uno/Nano</span><span class="chip">IoT Systems</span><span class="chip">Firmware Integration &amp; Debugging</span></div>
+      </div>
+      <div class="card reveal">
+        <h3>Shop-Floor &amp; Testing</h3>
+        <div class="chips"><span class="chip">Electromechanical Prototyping</span><span class="chip">CNC Machine Operation</span><span class="chip">Hardware Testing &amp; Commissioning</span><span class="chip">Technical Documentation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">03 / Projects</p>
+    <h2>Academic Projects</h2>
+    <div class="grid projects">
+      <article class="card proj reveal">
+        <div><h3>Gantry-Based Precision Spraying System</h3><div class="org">Kongu Engineering College</div></div>
+        <ul>
+          <li>Modeled 3D CAD components and generated 2D mechanical assembly drawings in SolidWorks to evaluate structural clearance, framing stability and actuator placement.</li>
+          <li>Designed and wired a 2-axis automated gantry prototype integrating an Arduino Nano, 12V DC motor drivers and a camera module for targeted leaf classification and precision fluid application.</li>
+          <li>Wired electrical power lines, limit switches, solenoids and relay modules for clean signal transmission and isolated actuator switching.</li>
+          <li>Wrote and debugged C/C++ control routines in Arduino IDE for sensor-driven actuation, reducing spray timing latency during system bench trials.</li>
+        </ul>
+        <div class="chips"><span class="chip">SolidWorks</span><span class="chip">Arduino Nano</span><span class="chip">Embedded C/C++</span><span class="chip">Relays</span></div>
+      </article>
+
+      <article class="card proj reveal">
+        <div><h3>Smart Agro Bot</h3><div class="org">Kongu Engineering College</div></div>
+        <ul>
+          <li>Configured motor drive signals (PWM) and H-bridge motor drivers on an Arduino Uno platform for mobile robot directional locomotion.</li>
+          <li>Implemented high-torque DC traction motor control and verified responsiveness across indoor and simulated field conditions.</li>
+          <li>Troubleshot electrical wiring connections and power distribution circuits during bench and mobility testing.</li>
+        </ul>
+        <div class="chips"><span class="chip">Arduino Uno</span><span class="chip">PWM</span><span class="chip">H-Bridge Drivers</span></div>
+      </article>
+
+      <article class="card proj reveal">
+        <div><h3>Automatic Egg Hatcher Prototype</h3><div class="org">Kongu Engineering College</div></div>
+        <ul>
+          <li>Engineered a periodic egg rotation system using roller mechanisms, limit switches and timer-driven AC/DC drive motors.</li>
+          <li>Drafted wiring schematics and made electrical connections between timer controllers, relays, heating elements and safety switches.</li>
+          <li>Calibrated rotation cycles every 2 hours and verified mechanical alignment to prevent mechanism binding during extended operation.</li>
+        </ul>
+        <div class="chips"><span class="chip">Wiring Schematics</span><span class="chip">Relays</span><span class="chip">Limit Switches</span></div>
+      </article>
+
+      <article class="card proj reveal">
+        <div><h3>Litter Scarifier &amp; Seaweed Processing Unit</h3><div class="org">Inter-College &amp; Institutional Projects</div></div>
+        <ul>
+          <li>Re-engineered electrical wiring and timing circuitry, replacing damaged heating components and limit switches to restore automated hopper processing.</li>
+          <li>Assembled mechanical roller mechanisms and frame supports for poultry litter stirring hardware.</li>
+        </ul>
+        <div class="chips"><span class="chip">Electrical Rework</span><span class="chip">Mechanical Assembly</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- INTERNSHIP -->
+<section id="internship">
+  <div class="wrap">
+    <p class="eyebrow">04 / Experience</p>
+    <h2>Internship</h2>
+    <div class="item reveal">
+      <div class="head">
+        <div><h3>Engineering Intern</h3><div class="sub">TVS Brakes India Pvt. Ltd.</div></div>
+        <span class="when">1 Month Internship</span>
+      </div>
+      <ul class="list">
+        <li>Executed pre-loaded CNC machining operations on shop-floor equipment while adhering to component quality and tolerance requirements.</li>
+        <li>Performed post-machining deburring, cleaning, dimensional verification and protective oil coating as per standard operating procedures (SOPs).</li>
+        <li>Gained hands-on familiarity with industrial machining workflows, quality assurance checks and shop-floor safety protocols.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <p class="eyebrow">05 / Education</p>
+    <h2>Education</h2>
+    <div class="grid edu">
+      <div class="card reveal">
+        <h3>B.E. in Mechatronics Engineering</h3>
+        <p>Kongu Engineering College</p>
+        <p class="when" style="font-family:var(--mono);font-size:.8rem;color:var(--accent2)">Expected Graduation: 2027</p>
+      </div>
+      <div class="card reveal">
+        <h3>HSC (Class XII) &amp; SSLC (Class X)</h3>
+        <p>St. Paul’s Matriculation Higher Sec. School</p>
+        <p class="when" style="font-family:var(--mono);font-size:.8rem;color:var(--accent2)">Completed 2023 / 2021</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="wrap">
+    <p class="eyebrow">06 / Recognition</p>
+    <h2>Achievements &amp; Certifications</h2>
+    <div class="grid ach">
+      <div class="card reveal">
+        <div class="label">Second Prize</div>
+        <h3>Project Presentation</h3>
+        <p>National Level Technical Symposium, Kings Engineering College</p>
+      </div>
+      <div class="card reveal">
+        <div class="label">Second Prize</div>
+        <h3>Paper Presentation</h3>
+        <p>Technical Symposium, Dhaanish Ahmed Institute of Technology</p>
+      </div>
+      <div class="card reveal">
+        <div class="label">Certification</div>
+        <h3>IoT Application Development &amp; Device Control</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">07 / Contact</p>
+    <h2>Get in Touch</h2>
+    <div class="grid contact-grid">
+      <a class="card reveal" href="mailto:hariprasathkrishnamoorthi10@gmail.com?subject=Opportunity%20for%20Hari%20Prasath%20G%20K">
+        <div class="label">Email</div><div class="val">hariprasathkrishnamoorthi10@gmail.com</div>
+      </a>
+      <a class="card reveal" href="tel:+916369205484">
+        <div class="label">Phone</div><div class="val">+91 6369205484</div>
+      </a>
+      <div class="card reveal">
+        <div class="label">Location</div><div class="val">Tamil Nadu, India</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Hari Prasath G K · B.E. Mechatronics Engineering, Kongu Engineering College</div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const links = document.getElementById('links');
+  menuBtn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  // Active nav link
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = links.querySelectorAll('a');
+  if ('IntersectionObserver' in window) {
+    const so = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => so.observe(s));
+  }
+</script>
+</body>
+</html>
